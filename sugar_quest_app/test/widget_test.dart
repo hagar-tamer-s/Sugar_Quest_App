@@ -1,30 +1,91 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:sugar_quest_app/main.dart';
+import 'package:sugar_quest_app/features/parent/presentation/screens/medicine_reminders_screen.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets(
+    'a reminder cannot be saved until a parent or caregiver confirms it',
+    (tester) async {
+      final store = _MemoryReminderStore();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MedicineRemindersScreen(
+            store: store,
+            clock: () => DateTime(2026, 11, 28, 8),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      await tester.ensureVisible(find.byKey(const Key('add-reminder')));
+      await tester.tap(find.byKey(const Key('add-reminder')));
+      await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      final saveButton = find.byKey(const Key('save-reminder'));
+      expect(tester.widget<FilledButton>(saveButton).onPressed, isNull);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('medicine-name')),
+        'Medicine A',
+      );
+      await tester.pump();
+      expect(tester.widget<FilledButton>(saveButton).onPressed, isNull);
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      expect(tester.widget<FilledButton>(saveButton).onPressed, isNotNull);
+
+      await tester.tap(saveButton);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Medicine A'), findsOneWidget);
+      expect(store.reminders, hasLength(1));
+      expect(store.reminders.single.medicineName, 'Medicine A');
+    },
+  );
+
+  testWidgets('a due reminder prompts a child to check in with a caregiver',
+      (tester) async {
+    final reminder = MedicineReminder(
+      id: 'morning',
+      medicineName: 'Medicine B',
+      hour: 8,
+      minute: 30,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MedicineRemindersScreen(
+          store: _MemoryReminderStore([reminder]),
+          clock: () => DateTime(2026, 11, 28, 8, 30),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text("It's time to check in!"), findsOneWidget);
+    expect(
+      find.text(
+        'Please ask a parent or caregiver about your scheduled medicine.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('mg'), findsNothing);
+    expect(find.textContaining('dose'), findsNothing);
+    expect(find.textContaining('taken'), findsNothing);
   });
+}
+
+class _MemoryReminderStore implements MedicineReminderStore {
+  _MemoryReminderStore([List<MedicineReminder> reminders = const []])
+      : reminders = [...reminders];
+
+  List<MedicineReminder> reminders;
+
+  @override
+  Future<List<MedicineReminder>> load() async => [...reminders];
+
+  @override
+  Future<void> save(List<MedicineReminder> reminders) async {
+    this.reminders = [...reminders];
+  }
 }
