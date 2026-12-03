@@ -17,7 +17,7 @@ class SugarQuestApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFF4F8F9),
         useMaterial3: true,
       ),
-      home: const MedicineRemindersScreen(),
+      home: MedicineRemindersScreen(),
     );
   }
 }

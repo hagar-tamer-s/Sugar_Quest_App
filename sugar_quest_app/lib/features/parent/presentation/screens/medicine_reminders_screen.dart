@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sugar_quest_app/features/parent/presentation/widgets/info_card.dart';
 
 class MedicineReminder {
   const MedicineReminder({
@@ -32,11 +33,11 @@ class MedicineReminder {
   bool isDueAt(DateTime now) => hour == now.hour && minute == now.minute;
 
   String toJson() => jsonEncode({
-        'id': id,
-        'medicineName': medicineName,
-        'hour': hour,
-        'minute': minute,
-      });
+    'id': id,
+    'medicineName': medicineName,
+    'hour': hour,
+    'minute': minute,
+  });
 }
 
 abstract class MedicineReminderStore {
@@ -74,9 +75,9 @@ class MedicineRemindersScreen extends StatefulWidget {
     super.key,
     MedicineReminderStore? store,
     DateTime Function()? clock,
-  })  : store = store ?? const SharedPreferencesMedicineReminderStore(),
-        clock = clock ?? DateTime.now,
-        refreshClock = clock == null;
+  }) : store = store ?? const SharedPreferencesMedicineReminderStore(),
+       clock = clock ?? DateTime.now,
+       refreshClock = clock == null;
 
   final MedicineReminderStore store;
   final DateTime Function() clock;
@@ -100,17 +101,15 @@ class _MedicineRemindersScreenState extends State<MedicineRemindersScreen> {
     _loadReminders();
     if (widget.refreshClock) {
       final now = DateTime.now();
-      final untilNextMinute = const Duration(minutes: 1) -
+      final untilNextMinute =
+          const Duration(minutes: 1) -
           Duration(seconds: now.second, milliseconds: now.millisecond);
       _clockTimer = Timer(untilNextMinute, () {
         if (!mounted) return;
         setState(() {});
-        _clockTimer = Timer.periodic(
-          const Duration(minutes: 1),
-          (_) {
-            if (mounted) setState(() {});
-          },
-        );
+        _clockTimer = Timer.periodic(const Duration(minutes: 1), (_) {
+          if (mounted) setState(() {});
+        });
       });
     }
   }
@@ -150,10 +149,8 @@ class _MedicineRemindersScreenState extends State<MedicineRemindersScreen> {
   Future<void> _showEditor({MedicineReminder? existing}) async {
     final reminder = await showDialog<MedicineReminder>(
       context: context,
-      builder: (context) => _ReminderEditorDialog(
-        existing: existing,
-        now: widget.clock(),
-      ),
+      builder: (context) =>
+          _ReminderEditorDialog(existing: existing, now: widget.clock()),
     );
     if (reminder == null) return;
 
@@ -192,8 +189,7 @@ class _MedicineRemindersScreenState extends State<MedicineRemindersScreen> {
       if (!mounted) return;
       setState(() {
         _loadFailed = false;
-        _errorMessage =
-            'This change could not be saved. Your previous reminders are unchanged.';
+        _errorMessage = 'This change could not be saved. Your previous reminders are unchanged.';
       });
     }
   }
@@ -212,8 +208,9 @@ class _MedicineRemindersScreenState extends State<MedicineRemindersScreen> {
   @override
   Widget build(BuildContext context) {
     final now = widget.clock();
-    final dueReminders =
-        _sortedReminders.where((reminder) => reminder.isDueAt(now)).toList();
+    final dueReminders = _sortedReminders
+        .where((reminder) => reminder.isDueAt(now))
+        .toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -227,9 +224,8 @@ class _MedicineRemindersScreenState extends State<MedicineRemindersScreen> {
           children: [
             Text(
               'My medicine reminders',
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text(
@@ -237,18 +233,16 @@ class _MedicineRemindersScreenState extends State<MedicineRemindersScreen> {
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 16),
-            _InfoCard(
+            InfoCard(
               icon: Icons.family_restroom,
               title: 'Set with your grown-up',
-              message:
-                  'Ask a parent or caregiver to add or change a reminder. Sugar Quest does not choose medicines or treatment.',
+              message: 'Ask a parent or caregiver to add or change a reminder. Sugar Quest does not choose medicines or treatment.',
             ),
             const SizedBox(height: 12),
-            _InfoCard(
+            InfoCard(
               icon: Icons.notifications_active_outlined,
               title: 'While Sugar Quest is open',
-              message:
-                  'Your daily reminders appear here. Keep the app open to see a reminder when it is time.',
+              message: 'Your daily reminders appear here. Keep the app open to see a reminder when it is time.',
             ),
             if (dueReminders.isNotEmpty) ...[
               const SizedBox(height: 16),
@@ -270,17 +264,13 @@ class _MedicineRemindersScreenState extends State<MedicineRemindersScreen> {
                           children: [
                             Text(
                               "It's time to check in!",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
+                              style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               'Please ask a parent or caregiver about your scheduled medicine.',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium,
+                              style: Theme.of(context).textTheme.bodyMedium,
                             ),
                           ],
                         ),
@@ -296,9 +286,8 @@ class _MedicineRemindersScreenState extends State<MedicineRemindersScreen> {
                 Expanded(
                   child: Text(
                     'Daily schedule',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                    style: Theme.of(context).textTheme.titleLarge
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                 ),
                 FilledButton.icon(
@@ -336,50 +325,6 @@ class _MedicineRemindersScreenState extends State<MedicineRemindersScreen> {
               'If you are unsure about a reminder, ask your parent, caregiver, or doctor.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _InfoCard extends StatelessWidget {
-  const _InfoCard({
-    required this.icon,
-    required this.title,
-    required this.message,
-  });
-
-  final IconData icon;
-  final String title;
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleSmall
-                        ?.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(message),
-                ],
-              ),
             ),
           ],
         ),
@@ -450,9 +395,7 @@ class _EmptyScheduleCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               'No reminders yet',
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
+              style: Theme.of(context).textTheme.titleMedium
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
@@ -503,7 +446,8 @@ class _ReminderEditorDialogState extends State<_ReminderEditorDialog> {
   late final TextEditingController _nameController = TextEditingController(
     text: widget.existing?.medicineName ?? '',
   );
-  late TimeOfDay _time = widget.existing?.time ??
+  late TimeOfDay _time =
+      widget.existing?.time ??
       TimeOfDay(hour: widget.now.hour, minute: widget.now.minute);
   bool _caregiverConfirmed = false;
 
@@ -524,7 +468,8 @@ class _ReminderEditorDialogState extends State<_ReminderEditorDialog> {
     if (name.isEmpty || !_caregiverConfirmed) return;
     Navigator.of(context).pop(
       MedicineReminder(
-        id: widget.existing?.id ??
+        id:
+            widget.existing?.id ??
             '${widget.now.microsecondsSinceEpoch}-${name.hashCode}',
         medicineName: name,
         hour: _time.hour,
@@ -568,9 +513,8 @@ class _ReminderEditorDialogState extends State<_ReminderEditorDialog> {
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
               value: _caregiverConfirmed,
-              onChanged: (value) => setState(
-                () => _caregiverConfirmed = value ?? false,
-              ),
+              onChanged: (value) =>
+                  setState(() => _caregiverConfirmed = value ?? false),
               title: const Text(
                 "I am the child's parent or caregiver, and this matches our existing plan.",
               ),
@@ -585,8 +529,8 @@ class _ReminderEditorDialogState extends State<_ReminderEditorDialog> {
         ),
         FilledButton(
           key: const Key('save-reminder'),
-          onPressed: _nameController.text.trim().isNotEmpty &&
-                  _caregiverConfirmed
+          onPressed:
+              _nameController.text.trim().isNotEmpty && _caregiverConfirmed
               ? _save
               : null,
           child: const Text('Save reminder'),
