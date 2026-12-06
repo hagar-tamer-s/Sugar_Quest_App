@@ -37,7 +37,7 @@ dependencies:
   dio: ^5.11.1
   flutter_bloc: ^9.1.2
   shared_preferences: ^2.5.6
-  smart_splash_kit: ^1.0.1
+  google_fonts: ^9.0.0
 
 dev_dependencies:
   flutter_test:
@@ -78,12 +78,16 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins/Poppins-Italic.ttf
+          style: italic
+    - family: SF UI Display
+      fonts:
+        - asset: assets/fonts/sf-ui-display/SF-UI-Display-Regular.ttf
+        
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

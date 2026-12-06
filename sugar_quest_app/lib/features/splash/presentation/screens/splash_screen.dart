@@ -27,7 +27,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _logoAnimation = Tween<Offset>(
       begin: Offset.zero,
-      end: const Offset(0, -0.15),
+      end: const Offset(0, -0.10),
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
     _textAnimation = CurvedAnimation(
@@ -77,6 +77,7 @@ class _SplashScreenState extends State<SplashScreen>
                           text: "Sugar",
                           style: TextStyle(
                             fontSize: 38,
+                            fontFamily: 'SF UI Display',
                             fontWeight: FontWeight.w600,
                             color: Color(0xff8050C5),
                           ),
@@ -85,6 +86,7 @@ class _SplashScreenState extends State<SplashScreen>
                           text: " Quest",
                           style: TextStyle(
                             fontSize: 38,
+                            fontFamily: 'SF UI Display',
                             fontWeight: FontWeight.w600,
                             color: Color(0xffF2B51B),
                           ),
@@ -96,7 +98,9 @@ class _SplashScreenState extends State<SplashScreen>
                   const Text(
                     "Every day is a new adventure",
                     style: TextStyle(
+                      fontFamily: 'SF UI Display',
                       fontSize: 16,
+
                       fontWeight: FontWeight.w300,
                       color: Color(0xff62596A),
                     ),
