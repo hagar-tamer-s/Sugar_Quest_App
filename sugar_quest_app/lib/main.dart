@@ -13,8 +13,8 @@ class SugarQuestApp extends StatelessWidget {
     return MaterialApp(
       title: 'Sugar Quest',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF286D72)),
-        scaffoldBackgroundColor: const Color(0xFFF4F8F9),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 12, 77, 82)),
+        scaffoldBackgroundColor: const Color.fromARGB(255, 101, 10, 170),
         useMaterial3: true,
       ),
       home: MedicineRemindersScreen(),
