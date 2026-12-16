@@ -1,30 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:sugar_quest_app/features/authentication/presentation/screens/login_screen.dart';
 
 class CustomTxtBtn extends StatelessWidget {
-  const CustomTxtBtn({
-    super.key,
-    required this.txt,
-    this.onPressed,
-    required this.color,
-    this.align,
-  });
-  final TextAlign? align;
-  final String txt;
-  final void Function()? onPressed;
-  final Color color;
+  const CustomTxtBtn({super.key});
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      onPressed: onPressed,
+      onPressed: () {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => LoginScreen()),
+        );
+      },
       child: Text(
-        txt,
-        textAlign: align,
+        "Skip",
         style: TextStyle(
           fontFamily: 'Poppins',
           fontSize: 15,
           fontWeight: FontWeight.w700,
-          color: color,
-          // color: Color(0xff6236A3),
+          color: Color(0xff6236A3),
         ),
       ),
     );
