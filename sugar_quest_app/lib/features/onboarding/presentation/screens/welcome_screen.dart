@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sugar_quest_app/core/widgets/custom_button.dart';
-import 'package:sugar_quest_app/features/onboarding/presentation/screens/care_mode.dart';
+import 'package:sugar_quest_app/features/onboarding/presentation/screens/onboarding_page_view.dart';
 import 'package:sugar_quest_app/features/onboarding/presentation/widgets/custom_txt_btn.dart';
 
 class WelcomeScreen extends StatefulWidget {
@@ -51,7 +51,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   onPressed: () {
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(builder: (context) => CareMode()),
+                      MaterialPageRoute(
+                        builder: (context) => OnboardingPageView(),
+                      ),
                     );
                   },
                 ),
