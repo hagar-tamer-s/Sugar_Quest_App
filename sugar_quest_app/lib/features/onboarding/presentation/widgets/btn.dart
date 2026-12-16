@@ -15,7 +15,7 @@ class Btn extends StatelessWidget {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        padding: EdgeInsets.all(10),
+        padding: EdgeInsets.all(12),
         backgroundColor: Color(0xff8050C5),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
