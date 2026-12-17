@@ -1,5 +1,6 @@
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sugar_quest_app/core/utils/app_colors.dart';
 import 'package:sugar_quest_app/features/onboarding/presentation/widgets/btn.dart';
 import 'package:sugar_quest_app/features/onboarding/presentation/widgets/custom_txt_btn.dart';
 
@@ -23,7 +24,7 @@ class OnboardingLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffFEF9F3),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -46,7 +47,7 @@ class OnboardingLayout extends StatelessWidget {
                             TextSpan(text: title),
                             TextSpan(
                               text: highlight,
-                              style: const TextStyle(color: Color(0xff8050C5)),
+                              style: const TextStyle(color: AppColors.purple),
                             ),
                             TextSpan(text: ending),
                           ],
@@ -60,7 +61,7 @@ class OnboardingLayout extends StatelessWidget {
                       Text(
                         description,
                         style: const TextStyle(
-                          color: Color(0xff62596A),
+                          color: AppColors.textBody,
                           fontSize: 15,
                           fontFamily: 'Poppins',
                         ),
@@ -80,8 +81,8 @@ class OnboardingLayout extends StatelessWidget {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: currentPage == index
-                                  ? const Color(0xff8050C5)
-                                  : const Color(0xffE5DFD6),
+                                  ? AppColors.purple
+                                  : AppColors.border,
                             ),
                           );
                         }),
@@ -94,7 +95,7 @@ class OnboardingLayout extends StatelessWidget {
                             Symbols.arrow_forward,
                             weight: 900,
                             size: 20,
-                            color: Colors.white,
+                            color: AppColors.white,
                           ),
                           onPressed: onPressed,
                         ),
