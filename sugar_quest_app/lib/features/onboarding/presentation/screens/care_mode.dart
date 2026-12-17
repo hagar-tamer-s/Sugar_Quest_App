@@ -10,7 +10,7 @@ class CareMode extends StatelessWidget {
     return OnboardingLayout(
       title: "Care Made",
       highlight: "\nEasier",
-      description: "Keep your child’s daily diabetes care organized in one friendly place.",
+      description: "Keep your child’s daily diabetes care organized in one friendly place.\n",
       image: "assets/images/Onboarding illustration · Uploaded artwork.png",
       currentPage: currentPage,
       buttonText: "Next",
