@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sugar_quest_app/core/utils/app_colors.dart';
 import 'package:sugar_quest_app/core/widgets/custom_button.dart';
 import 'package:sugar_quest_app/features/onboarding/presentation/screens/onboarding_page_view.dart';
 
@@ -14,7 +15,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffFEF9F3),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -56,7 +57,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             fontFamily: 'Poppins',
                             fontSize: 15,
                             fontWeight: FontWeight.w400,
-                            color: Color(0xff62596A),
+                            color: AppColors.textBody,
                           ),
                         ),
                         SizedBox(
@@ -81,7 +82,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               fontFamily: 'Poppins',
                               fontSize: 17,
                               fontWeight: FontWeight.w400,
-                              color: Color(0xff6236A3),
+                              color: AppColors.deepPurple,
                             ),
                           ),
                         ),
@@ -96,8 +97,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
                                   color: isArabic
-                                      ? Color(0xff6236A3)
-                                      : Color(0xff62596A),
+                                      ? AppColors.deepPurple
+                                      : AppColors.textBody,
                                 ),
                               ),
                               onPressed: () {
@@ -112,7 +113,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               child: VerticalDivider(
                                 thickness: 1.5,
                                 width: 20,
-                                color: Color(0xff62596A),
+                                color: AppColors.textBody,
                               ),
                             ),
 
@@ -124,8 +125,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
                                   color: isArabic
-                                      ? Color(0xff62596A)
-                                      : Color(0xff6236A3),
+                                      ? AppColors.textBody
+                                      : AppColors.deepPurple,
                                 ),
                               ),
 

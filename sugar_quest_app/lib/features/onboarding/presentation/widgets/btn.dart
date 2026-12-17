@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sugar_quest_app/core/utils/app_colors.dart';
 
 class Btn extends StatelessWidget {
   const Btn({
@@ -16,7 +17,7 @@ class Btn extends StatelessWidget {
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         padding: EdgeInsets.all(12),
-        backgroundColor: Color(0xff8050C5),
+        backgroundColor: AppColors.purple,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       child: Row(
@@ -27,7 +28,7 @@ class Btn extends StatelessWidget {
             text,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Color(0xffffffff),
+              color: AppColors.white,
               fontSize: 19,
               fontWeight: FontWeight.w700,
               fontFamily: 'Poppins',
