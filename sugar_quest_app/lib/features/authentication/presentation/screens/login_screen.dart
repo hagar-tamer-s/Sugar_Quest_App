@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sugar_quest_app/core/utils/app_colors.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -6,7 +7,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffFEF9F3),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -19,7 +20,7 @@ class LoginScreen extends StatelessWidget {
                   onPressed: () {},
                   icon: Icon(
                     Icons.arrow_back,
-                    color: Color(0xff8050C5),
+                    color: AppColors.purple,
                     size: 34,
                   ),
                 ),
@@ -42,7 +43,7 @@ class LoginScreen extends StatelessWidget {
                         fontFamily: 'Poppins',
                         fontSize: 28,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xff8050C5),
+                        color: AppColors.purple,
                       ),
                     ),
                   ],
@@ -55,7 +56,7 @@ class LoginScreen extends StatelessWidget {
                   fontFamily: 'Poppins',
                   fontSize: 15,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xff62596A),
+                  color: AppColors.textBody,
                 ),
               ),
             ],
