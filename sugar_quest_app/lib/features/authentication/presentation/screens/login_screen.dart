@@ -5,6 +5,63 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: const Color(0xffFEF9F3));
+    return Scaffold(
+      backgroundColor: const Color(0xffFEF9F3),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            spacing: 15,
+            children: [
+              Align(
+                alignment: AlignmentGeometry.topLeft,
+                child: IconButton(
+                  onPressed: () {},
+                  icon: Icon(
+                    Icons.arrow_back,
+                    color: Color(0xff8050C5),
+                    size: 34,
+                  ),
+                ),
+              ),
+              Image.asset("assets/images/logo.png", height: 107, width: 220),
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: "Welcome",
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 28,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    TextSpan(
+                      text: " back",
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 28,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xff8050C5),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                "Log in to continue managing your family’s care.",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: 'Poppins',
+                  fontSize: 15,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xff62596A),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

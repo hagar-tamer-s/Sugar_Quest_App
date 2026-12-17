@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sugar_quest_app/core/widgets/custom_button.dart';
+import 'package:sugar_quest_app/features/authentication/presentation/screens/login_screen.dart';
 import 'package:sugar_quest_app/features/onboarding/presentation/screens/onboarding_page_view.dart';
 
 class WelcomeScreen extends StatefulWidget {
@@ -59,22 +60,26 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             color: Color(0xff62596A),
                           ),
                         ),
-                        SizedBox(
-                          width: double.infinity,
-                          child: CustomButton(
-                            text: "Get Started",
-                            onPressed: () {
-                              Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => OnboardingPageView(),
-                                ),
-                              );
-                            },
-                          ),
+                        CustomButton(
+                          text: "Get Started",
+                          onPressed: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => OnboardingPageView(),
+                              ),
+                            );
+                          },
                         ),
                         TextButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => LoginScreen(),
+                              ),
+                            );
+                          },
                           child: Text(
                             "Already have an account? Log in",
                             style: TextStyle(
