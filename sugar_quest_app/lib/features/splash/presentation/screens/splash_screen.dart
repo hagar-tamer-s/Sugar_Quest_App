@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:sugar_quest_app/core/utils/app_colors.dart';
 import 'package:sugar_quest_app/features/onboarding/presentation/screens/welcome_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -63,7 +64,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffFEF9F3),
+      backgroundColor: AppColors.background,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -95,7 +96,7 @@ class _SplashScreenState extends State<SplashScreen>
                               fontSize: 38,
                               fontFamily: 'SF UI Display',
                               fontWeight: FontWeight.w600,
-                              color: Color(0xff8050C5),
+                              color: AppColors.purple,
                             ),
                           ),
                           TextSpan(
@@ -104,7 +105,7 @@ class _SplashScreenState extends State<SplashScreen>
                               fontSize: 38,
                               fontFamily: 'SF UI Display',
                               fontWeight: FontWeight.w600,
-                              color: Color(0xffF2B51B),
+                              color: AppColors.gold,
                             ),
                           ),
                         ],
@@ -118,7 +119,7 @@ class _SplashScreenState extends State<SplashScreen>
                         fontSize: 16,
 
                         fontWeight: FontWeight.w300,
-                        color: Color(0xff62596A),
+                        color: AppColors.textBody,
                       ),
                     ),
                   ],

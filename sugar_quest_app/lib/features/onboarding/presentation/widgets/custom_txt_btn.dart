@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sugar_quest_app/core/utils/app_colors.dart';
 import 'package:sugar_quest_app/features/authentication/presentation/screens/login_screen.dart';
 
 class CustomTxtBtn extends StatelessWidget {
@@ -18,7 +19,7 @@ class CustomTxtBtn extends StatelessWidget {
           fontFamily: 'Poppins',
           fontSize: 15,
           fontWeight: FontWeight.w700,
-          color: Color(0xff6236A3),
+          color: AppColors.deepPurple,
         ),
       ),
     );
