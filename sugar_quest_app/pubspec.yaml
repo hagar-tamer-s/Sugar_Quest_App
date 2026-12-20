@@ -41,6 +41,7 @@ dependencies:
   google_fonts: ^9.0.0
   material_ui: ^1.14.0
   svg_flutter: ^0.0.1
+  pinput: ^7.0.0
 
 dev_dependencies:
   flutter_test:

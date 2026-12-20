@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:sugar_quest_app/core/utils/app_colors.dart';
 import 'package:sugar_quest_app/core/widgets/custom_button.dart';
+import 'package:sugar_quest_app/features/authentication/presentation/screens/parent_account.dart';
+import 'package:sugar_quest_app/features/authentication/presentation/widgets/arrow_back.dart';
 import 'package:sugar_quest_app/features/authentication/presentation/widgets/divider_row.dart';
 import 'package:sugar_quest_app/features/authentication/presentation/widgets/social_btn.dart';
 
@@ -35,17 +37,7 @@ class SignUpScreen extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       spacing: gap,
                       children: [
-                        Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: IconButton(
-                            onPressed: () => Navigator.maybePop(context),
-                            icon: Icon(
-                              Icons.arrow_back_rounded,
-                              color: AppColors.purple,
-                              size: backIconSize,
-                            ),
-                          ),
-                        ),
+                        ArrowBack(backIconSize: backIconSize),
                         Image.asset(
                           "assets/images/logo.png",
                           height: logoHeight,
@@ -82,7 +74,15 @@ class SignUpScreen extends StatelessWidget {
                           width: double.infinity,
                           child: CustomButton(
                             text: "Sign up with email",
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      ParentAccount(currentStep: 1),
+                                ),
+                              );
+                            },
                           ),
                         ),
                       ],
