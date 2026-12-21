@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sugar_quest_app/core/utils/app_colors.dart';
 import 'package:sugar_quest_app/core/widgets/custom_button.dart';
+import 'package:sugar_quest_app/features/authentication/presentation/screens/parent_account.dart';
 import 'package:sugar_quest_app/features/authentication/presentation/screens/relation_with_child.dart';
 import 'package:sugar_quest_app/features/authentication/presentation/widgets/arrow_back.dart';
 import 'package:sugar_quest_app/features/authentication/presentation/widgets/auth_container.dart';
@@ -79,7 +80,15 @@ class VerifyEmailScreen extends StatelessWidget {
                     Align(
                       alignment: AlignmentGeometry.center,
                       child: TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  ParentAccount(currentStep: 1),
+                            ),
+                          );
+                        },
                         child: Text(
                           "Change email address",
                           style: TextStyle(
