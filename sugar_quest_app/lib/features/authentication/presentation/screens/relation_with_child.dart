@@ -4,24 +4,30 @@ import 'package:sugar_quest_app/core/widgets/custom_button.dart';
 import 'package:sugar_quest_app/features/authentication/presentation/screens/consent_screen.dart';
 import 'package:sugar_quest_app/features/authentication/presentation/widgets/arrow_back.dart';
 import 'package:sugar_quest_app/features/authentication/presentation/widgets/auth_container.dart';
-import 'package:sugar_quest_app/features/authentication/presentation/widgets/radio_choices.dart';
+import 'package:sugar_quest_app/features/authentication/presentation/widgets/option_radio_card.dart';
 import 'package:sugar_quest_app/features/authentication/presentation/widgets/step_progress_bar.dart';
-
-enum Relationship { mother, father, legalGuardian, caregiver }
-
-Relationship? selectedRelationship;
 
 class RelationWithChild extends StatefulWidget {
   const RelationWithChild({super.key, required this.currentStep});
   final int currentStep;
-  static const int totalSteps = 5;
+  static const int totalSteps = 19;
 
   @override
   State<RelationWithChild> createState() => _RelationWithChildState();
 }
 
 class _RelationWithChildState extends State<RelationWithChild> {
-  void _onContinue(BuildContext context) {
+  static const List<String> _options = [
+    "Mother",
+    "Father",
+    "Legal guardian",
+    "Authorized caregiver",
+  ];
+
+  String? _selectedRelation;
+
+  void _onContinue() {
+    if (_selectedRelation == null) return;
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -33,92 +39,85 @@ class _RelationWithChildState extends State<RelationWithChild> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              ArrowBack(backIconSize: 38),
-              Padding(
-                padding: const EdgeInsets.all(14),
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 8,
+                ),
                 child: Column(
-                  spacing: 17,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const ArrowBack(backIconSize: 34),
+                    const SizedBox(height: 8),
                     StepProgressBar(
                       currentStep: widget.currentStep,
                       totalSteps: RelationWithChild.totalSteps,
                       label: "Your account",
+                      height: 8,
                     ),
-                    Text(
+                    const SizedBox(height: 20),
+                    const Text(
                       "What’s your relationship to the child?",
                       style: TextStyle(
                         fontFamily: 'Poppins',
                         fontSize: 28,
                         fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                        height: 1.28,
                       ),
                     ),
-                    Text(
+                    const SizedBox(height: 12),
+                    const Text(
                       "This helps us understand who is responsible for the account.",
                       style: TextStyle(
                         fontFamily: 'Poppins',
                         fontSize: 15,
                         fontWeight: FontWeight.w400,
                         color: AppColors.textBody,
+                        height: 1.46,
                       ),
                     ),
-                    RadioChoices<Relationship>(
-                      title: 'Mother',
-                      value: Relationship.mother,
-                      groupValue: selectedRelationship,
-                      onChanged: (value) {
-                        setState(() {
-                          selectedRelationship = value;
-                        });
-                      },
+                    const SizedBox(height: 24),
+                    Column(
+                      spacing: 12,
+                      children: _options.map((option) {
+                        return OptionRadioCard(
+                          title: option,
+                          isSelected: _selectedRelation == option,
+                          onTap: () {
+                            setState(() {
+                              _selectedRelation = option;
+                            });
+                          },
+                        );
+                      }).toList(),
                     ),
-                    RadioChoices<Relationship>(
-                      title: 'Father',
-                      value: Relationship.father,
-                      groupValue: selectedRelationship,
-                      onChanged: (value) {
-                        setState(() {
-                          selectedRelationship = value;
-                        });
-                      },
-                    ),
-                    RadioChoices<Relationship>(
-                      title: 'Legal Guardian',
-                      value: Relationship.legalGuardian,
-                      groupValue: selectedRelationship,
-                      onChanged: (value) {
-                        setState(() {
-                          selectedRelationship = value;
-                        });
-                      },
-                    ),
-                    RadioChoices<Relationship>(
-                      title: 'Authorized caregiver',
-                      value: Relationship.caregiver,
-                      groupValue: selectedRelationship,
-                      onChanged: (value) {
-                        setState(() {
-                          selectedRelationship = value;
-                        });
-                      },
-                    ),
-                    AuthContainer(
+                    const SizedBox(height: 16),
+                    const AuthContainer(
                       path: "assets/icons/Info glyph.svg",
                       head: "Account responsibility",
                       body: "You confirm that you are authorized to manage this child’s account.",
+                      backgroundColor: AppColors.beige,
                     ),
-                    CustomButton(
-                      text: "Continue",
-                      onPressed: () => _onContinue(context),
-                    ),
+                    const SizedBox(height: 16),
                   ],
                 ),
               ),
-            ],
-          ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              child: CustomButton(
+                text: "Continue",
+                isEnabled: _selectedRelation != null,
+                onPressed: _selectedRelation != null ? _onContinue : null,
+              ),
+            ),
+          ],
         ),
       ),
     );

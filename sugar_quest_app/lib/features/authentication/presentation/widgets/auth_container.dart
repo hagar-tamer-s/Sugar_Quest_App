@@ -8,19 +8,22 @@ class AuthContainer extends StatelessWidget {
     required this.path,
     required this.head,
     required this.body,
+    this.backgroundColor = AppColors.lavender,
   });
   final String path;
   final String head;
   final String body;
+  final Color backgroundColor;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: AppColors.lavender,
+        color: backgroundColor,
       ),
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
 
       child: Column(
         spacing: 6,
