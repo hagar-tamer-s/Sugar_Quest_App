@@ -22,7 +22,7 @@ class _ParentConnection extends State<ParentConnection> {
       currentPage: currentPage,
       buttonText: "Get Started",
       onPressed: () {
-        Navigator.pushReplacement(
+        Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => LoginScreen()),
         );
