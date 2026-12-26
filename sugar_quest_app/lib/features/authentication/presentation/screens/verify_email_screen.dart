@@ -11,7 +11,7 @@ import 'package:sugar_quest_app/features/authentication/presentation/widgets/ste
 class VerifyEmailScreen extends StatelessWidget {
   const VerifyEmailScreen({super.key, required this.currentStep});
   final int currentStep;
-  static const int totalSteps = 5;
+  static const int totalSteps = 19;
 
   void _onContinue(BuildContext context) {
     Navigator.push(

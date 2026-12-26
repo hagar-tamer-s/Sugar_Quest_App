@@ -10,7 +10,7 @@ import 'package:sugar_quest_app/features/authentication/presentation/widgets/ste
 class ParentAccount extends StatelessWidget {
   ParentAccount({super.key, this.currentStep = 1});
   final int currentStep;
-  static const int totalSteps = 5;
+  static const int totalSteps = 19;
 
   void _onContinue(BuildContext context) {
     Navigator.push(
