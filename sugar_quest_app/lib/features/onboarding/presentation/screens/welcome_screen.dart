@@ -74,7 +74,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         ),
                         TextButton(
                           onPressed: () {
-                            Navigator.pushReplacement(
+                            Navigator.push(
                               context,
                               MaterialPageRoute(
                                 builder: (context) => LoginScreen(),
